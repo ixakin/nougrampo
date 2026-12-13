@@ -100,6 +100,10 @@
     return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
   }
 
+  function formatPrice(cents) {
+    return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+  }
+
   async function initList() {
     const list = document.querySelector('#products-list');
     if (!list || !(await requireAdmin())) return;
@@ -173,6 +177,12 @@
         if (product.brandId && brandNames.has(product.brandId)) meta.append(el('span', 'managed-product-type', brandNames.get(product.brandId)));
         meta.append(el('span', 'managed-product-state' + (product.active ? '' : ' inactive'), product.active ? 'Activo' : 'Inactivo'));
         copy.append(meta, el('h3', '', product.name), el('p', '', product.descriptions?.es || ''));
+        if (product.priceCents > 0) {
+          const price = el('p', 'managed-product-price');
+          if (product.offerPriceCents) price.append(el('s', 'managed-product-old-price', formatPrice(product.priceCents)), el('strong', 'managed-product-offer-price', formatPrice(product.offerPriceCents)));
+          else price.textContent = formatPrice(product.priceCents);
+          copy.append(price);
+        }
         const actions = el('div', 'managed-product-actions');
         const editLink = el('a', '', 'Editar');
         editLink.href = 'editar-producto.html?id=' + encodeURIComponent(product.id);
@@ -204,6 +214,7 @@
       id: document.querySelector('#product-id'), name: document.querySelector('#product-name'),
       type: document.querySelector('#product-type'), image: document.querySelector('#product-image'),
       brand: document.querySelector('#product-brand'),
+      price: document.querySelector('#product-price'), offerPrice: document.querySelector('#product-offer-price'),
       active: document.querySelector('#product-active'), es: document.querySelector('#description-es'),
       ca: document.querySelector('#description-ca'), en: document.querySelector('#description-en'),
       de: document.querySelector('#description-de')
@@ -248,6 +259,8 @@
         fields.name.value = existing.name || '';
         fields.type.value = existing.type || '';
         fields.brand.value = existing.brandId || '';
+        fields.price.value = existing.priceCents ? (existing.priceCents / 100).toFixed(2) : '';
+        fields.offerPrice.value = existing.offerPriceCents ? (existing.offerPriceCents / 100).toFixed(2) : '';
         fields.active.checked = Boolean(existing.active);
         fields.es.value = existing.descriptions?.es || '';
         fields.ca.value = existing.descriptions?.ca || '';
@@ -304,6 +317,8 @@
       setStatus('Guardando…');
       const product = {
         name: fields.name.value.trim(), type: fields.type.value, brandId: fields.brand.value || null, active: fields.active.checked,
+        priceCents: Math.round(Number(fields.price.value) * 100),
+        offerPriceCents: fields.offerPrice.value ? Math.round(Number(fields.offerPrice.value) * 100) : null,
         image: fields.image.files?.[0] ? currentImage : (imageWasRemoved ? '' : currentImage),
         descriptions: { es: fields.es.value.trim(), ca: fields.ca.value.trim(), en: fields.en.value.trim(), de: fields.de.value.trim() }
       };

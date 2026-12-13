@@ -87,3 +87,8 @@ main{overflow:hidden}.wrap{width:min(var(--max),calc(100% - 56px));margin:0 auto
 .main-nav a{font-size:11px}
 @media(max-width:1000px){.main-nav a{font-size:10px}}
 @media(max-width:760px){.main-nav a{font-size:12px}}
+
+/* Product prices */
+.product-price-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.managed-product-price{display:flex;align-items:baseline;gap:10px;margin:6px 0 0!important;font-size:13px!important;font-weight:700;color:var(--ink)!important}.managed-product-old-price,.public-product-old-price{font-size:12px;color:var(--muted);font-weight:500}.managed-product-offer-price,.public-product-offer-price{color:var(--red);font-size:16px;font-weight:800}.public-product-price{display:flex;align-items:baseline;gap:10px;margin:0 0 12px!important;font-size:16px!important;font-weight:700;color:var(--ink)!important}.public-product-price.has-offer{color:var(--red)!important}.public-product-price.has-offer .public-product-old-price{color:var(--muted)}
+.price-offer-label{display:flex;align-items:center;gap:7px}.price-offer-label .field-help{font-size:11px;font-weight:400;color:var(--muted)}
+@media(max-width:760px){.product-price-fields{grid-template-columns:1fr;gap:12px}.public-product-price{font-size:14px!important}.public-product-offer-price{font-size:15px}}

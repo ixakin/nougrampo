@@ -70,6 +70,8 @@ function validateProduct(input) {
   if (typeof input.name !== "string" || !input.name.trim() || input.name.trim().length > 120) return "El nombre es obligatorio y debe tener como máximo 120 caracteres.";
   if (!TYPES.has(input.type)) return "Selecciona un tipo de producto válido.";
   if (input.brandId !== undefined && input.brandId !== null && input.brandId !== "" && typeof input.brandId !== "string") return "La marca seleccionada no es válida.";
+  if (!Number.isSafeInteger(input.priceCents) || input.priceCents < 1 || input.priceCents > 100_000_000) return "Indica un precio válido (máximo 1.000.000 €).";
+  if (input.offerPriceCents !== null && input.offerPriceCents !== undefined && input.offerPriceCents !== "" && (!Number.isSafeInteger(input.offerPriceCents) || input.offerPriceCents < 1 || input.offerPriceCents >= input.priceCents)) return "El precio oferta debe ser mayor que 0 y menor que el precio normal.";
   if (typeof input.image !== "string" || input.image.length > 1_500_000) return "La imagen no es válida o supera el límite permitido.";
   if (!input.descriptions || ["es", "ca", "en", "de"].some(lang => typeof input.descriptions[lang] !== "string" || !input.descriptions[lang].trim() || input.descriptions[lang].length > 1200)) return "Completa las descripciones en los cuatro idiomas.";
   return "";
@@ -91,6 +93,8 @@ function rowToProduct(row) {
     brandId: row.brand_id || null,
     active: Boolean(row.active),
     image: row.image || "",
+    priceCents: row.price_cents || 0,
+    offerPriceCents: row.offer_price_cents,
     descriptions: { es: row.description_es, ca: row.description_ca, en: row.description_en, de: row.description_de },
     createdAt: row.created_at,
     updatedAt: row.updated_at
@@ -229,13 +233,13 @@ async function api(request, env, url) {
     const descriptions = input.descriptions;
     if (request.method === "POST") {
       const productId = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO products (id, name, type, active, image, brand_id, description_es, description_ca, description_en, description_de, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(productId, input.name.trim(), input.type, input.active ? 1 : 0, input.image, brandId, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, now).run();
+      await env.DB.prepare("INSERT INTO products (id, name, type, active, image, brand_id, price_cents, offer_price_cents, description_es, description_ca, description_en, description_de, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(productId, input.name.trim(), input.type, input.active ? 1 : 0, input.image, brandId, input.priceCents, input.offerPriceCents || null, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, now).run();
       return json({ id: productId }, 201);
     }
     if (!id) return json({ error: "Falta el identificador del producto." }, 400);
-    const result = await env.DB.prepare("UPDATE products SET name = ?, type = ?, active = ?, image = ?, brand_id = ?, description_es = ?, description_ca = ?, description_en = ?, description_de = ?, updated_at = ? WHERE id = ?")
-      .bind(input.name.trim(), input.type, input.active ? 1 : 0, input.image, brandId, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, id).run();
+    const result = await env.DB.prepare("UPDATE products SET name = ?, type = ?, active = ?, image = ?, brand_id = ?, price_cents = ?, offer_price_cents = ?, description_es = ?, description_ca = ?, description_en = ?, description_de = ?, updated_at = ? WHERE id = ?")
+      .bind(input.name.trim(), input.type, input.active ? 1 : 0, input.image, brandId, input.priceCents, input.offerPriceCents || null, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, id).run();
     if (!result.meta.changes) return json({ error: "No se encontró ese producto." }, 404);
     return json({ ok: true });
   }

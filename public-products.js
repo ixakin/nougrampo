@@ -166,12 +166,24 @@
       const title = element('h3', '', product.name || '');
       const description = product.descriptions?.[descriptionsByLocale[locale]] || product.descriptions?.es || '';
       const paragraph = element('p', '', description);
+      const price = product.priceCents > 0 ? element('p', product.offerPriceCents ? 'public-product-price has-offer' : 'public-product-price') : null;
+      if (price) {
+        if (product.offerPriceCents) price.append(element('s', 'public-product-old-price', formatPrice(product.priceCents)), element('strong', 'public-product-offer-price', formatPrice(product.offerPriceCents)));
+        else price.textContent = formatPrice(product.priceCents);
+      }
       const contact = element('a', '', copy.contact);
       contact.href = 'contacto.html';
-      details.append(type, title, paragraph, contact);
+      details.append(type, title);
+      if (price) details.append(price);
+      details.append(paragraph, contact);
       card.append(details);
       list.append(card);
     });
+  }
+
+  function formatPrice(cents) {
+    const currencyLocale = { es: 'es-ES', ca: 'ca-ES', en: 'en-IE', de: 'de-DE' }[locale] || 'es-ES';
+    return new Intl.NumberFormat(currencyLocale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
   }
 
   filter.addEventListener('change', () => { currentPage = 1; render(); });
