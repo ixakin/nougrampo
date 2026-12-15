@@ -6,6 +6,50 @@
     piscina: 'Productos para piscina', outlet: 'Outlet'
   };
   const imageLimit = 1024 * 1024;
+  const compressedImageLimit = 950 * 1024;
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      image.onload = async () => {
+        URL.revokeObjectURL(objectUrl);
+        try {
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('No se pudo procesar la imagen.');
+          let scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
+          let quality = 0.86;
+          let blob;
+          for (let attempt = 0; attempt < 18; attempt += 1) {
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            blob = await new Promise(resolveBlob => canvas.toBlob(resolveBlob, 'image/webp', quality));
+            if (!blob) throw new Error('No se pudo procesar la imagen.');
+            if (blob.size <= compressedImageLimit) break;
+            if (quality > 0.5) quality -= 0.1;
+            else scale *= 0.82;
+          }
+          if (!blob || blob.size >= imageLimit || blob.size > compressedImageLimit) {
+            throw new Error('No se pudo reducir la imagen por debajo de 1 MB. Prueba con otra foto.');
+          }
+          const reader = new FileReader();
+          reader.addEventListener('load', () => resolve(String(reader.result || '')));
+          reader.addEventListener('error', () => reject(new Error('No se pudo leer la imagen procesada.')));
+          reader.readAsDataURL(blob);
+        } catch (error) {
+          reject(error);
+        }
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('No se pudo abrir la imagen seleccionada.'));
+      };
+      image.src = objectUrl;
+    });
+  }
 
   async function api(path, options = {}) {
     const response = await fetch('/api' + path, {
@@ -285,25 +329,18 @@
         setStatus('El archivo seleccionado no es una imagen.', true);
         return;
       }
-      if (file.size > imageLimit) {
-        fields.image.value = '';
-        setStatus('La imagen supera el límite de 1 MB para guardarla en D1.', true);
-        return;
-      }
       imageReadPending = true;
-      const reader = new FileReader();
-      reader.addEventListener('load', () => {
+      setStatus('Procesando imagen…');
+      compressImage(file).then(dataUrl => {
         imageReadPending = false;
         imageWasRemoved = false;
-        showImage(String(reader.result || ''));
-        setStatus('');
-      });
-      reader.addEventListener('error', () => {
+        showImage(dataUrl);
+        setStatus('Imagen optimizada para guardarla.');
+      }).catch(error => {
         imageReadPending = false;
         fields.image.value = '';
-        setStatus('No se pudo leer la imagen.', true);
+        setStatus(error.message || 'No se pudo procesar la imagen.', true);
       });
-      reader.readAsDataURL(file);
     });
     document.querySelector('#remove-image').addEventListener('click', () => {
       fields.image.value = '';
