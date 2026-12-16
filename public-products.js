@@ -14,7 +14,7 @@
       unavailable: 'No se pudo cargar el catálogo. Inténtalo de nuevo más tarde.',
       previous: 'Anterior', next: 'Siguiente', page: 'Página', of: 'de',
       contact: 'CONSULTAR PRODUCTO →',
-      categories: ['Griferías', 'Sanitarios y mamparas', 'Aire acondicionado', 'Aerotermia', 'Descalcificadores', 'Termos eléctricos y calentadores de gas', 'Productos para piscina', 'Outlet']
+      categories: ['Griferías', 'Sanitarios y mamparas', 'Aire acondicionado', 'Aerotermia', 'Descalcificadores', 'Termos eléctricos y calentadores de gas', 'Productos para piscina']
     },
     ca: {
       all: 'Tots els tipus',
@@ -25,7 +25,7 @@
       unavailable: 'No s’ha pogut carregar el catàleg. Torna-ho a provar més tard.',
       previous: 'Anterior', next: 'Següent', page: 'Pàgina', of: 'de',
       contact: 'CONSULTAR EL PRODUCTE →',
-      categories: ['Aixetes', 'Sanitaris i mampares', 'Aire condicionat', 'Aerotèrmia', 'Descalcificadors', 'Termos elèctrics i escalfadors de gas', 'Productes per a piscina', 'Outlet']
+      categories: ['Aixetes', 'Sanitaris i mampares', 'Aire condicionat', 'Aerotèrmia', 'Descalcificadors', 'Termos elèctrics i escalfadors de gas', 'Productes per a piscina']
     },
     en: {
       all: 'All types',
@@ -36,7 +36,7 @@
       unavailable: 'The catalogue could not be loaded. Please try again later.',
       previous: 'Previous', next: 'Next', page: 'Page', of: 'of',
       contact: 'ENQUIRE ABOUT PRODUCT →',
-      categories: ['Taps', 'Sanitaryware and screens', 'Air conditioning', 'Aerothermal systems', 'Water softeners', 'Electric water heaters and gas boilers', 'Pool products', 'Outlet']
+      categories: ['Taps', 'Sanitaryware and screens', 'Air conditioning', 'Aerothermal systems', 'Water softeners', 'Electric water heaters and gas boilers', 'Pool products']
     },
     de: {
       all: 'Alle Typen',
@@ -47,7 +47,7 @@
       unavailable: 'Der Katalog konnte nicht geladen werden. Bitte später erneut versuchen.',
       previous: 'Zurück', next: 'Weiter', page: 'Seite', of: 'von',
       contact: 'PRODUKT ANFRAGEN →',
-      categories: ['Armaturen', 'Sanitärartikel und Duschabtrennungen', 'Klimaanlage', 'Wärmepumpe', 'Wasserenthärter', 'Elektro-Warmwasserspeicher und Gasdurchlauferhitzer', 'Poolprodukte', 'Outlet']
+      categories: ['Armaturen', 'Sanitärartikel und Duschabtrennungen', 'Klimaanlage', 'Wärmepumpe', 'Wasserenthärter', 'Elektro-Warmwasserspeicher und Gasdurchlauferhitzer', 'Poolprodukte']
     }
   }[locale] || {
     all: 'Todos los tipos',
@@ -56,10 +56,10 @@
     filterBrand: 'Filtrar por marca',
     empty: 'No hay productos disponibles en este tipo.',
     contact: 'CONSULTAR PRODUCTO →',
-    categories: ['Griferías', 'Sanitarios y mamparas', 'Aire acondicionado', 'Aerotermia', 'Descalcificadores', 'Termos eléctricos y calentadores de gas', 'Productos para piscina', 'Outlet']
+    categories: ['Griferías', 'Sanitarios y mamparas', 'Aire acondicionado', 'Aerotermia', 'Descalcificadores', 'Termos eléctricos y calentadores de gas', 'Productos para piscina']
   };
 
-  const categoryKeys = ['griferias', 'sanitarios', 'aire-acondicionado', 'aerotermia', 'descalcificadores', 'termos', 'piscina', 'outlet'];
+  const categoryKeys = ['griferias', 'sanitarios', 'aire-acondicionado', 'aerotermia', 'descalcificadores', 'termos', 'piscina'];
   const typeNames = Object.fromEntries(categoryKeys.map((key, index) => [key, copy.categories[index]]));
   const descriptionsByLocale = { es: 'es', ca: 'ca', en: 'en', de: 'de' };
   const filter = document.querySelector('#public-product-type-filter');

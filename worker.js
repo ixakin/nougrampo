@@ -6,7 +6,7 @@ const SESSION_SECONDS = 8 * 60 * 60;
 const MAX_REQUEST_BYTES = 1_800_000;
 const TYPES = new Set([
   "griferias", "sanitarios", "aire-acondicionado", "aerotermia",
-  "descalcificadores", "termos", "piscina", "outlet"
+  "descalcificadores", "termos", "piscina"
 ]);
 const BRAND_MAX_NAME = 120;
 

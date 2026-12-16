@@ -27,15 +27,16 @@ export const initialProducts = [
   ["piscina", "Limpiafondos automático Neda", "piscina.jpg", 1, "Facilita la limpieza del fondo para disfrutar más de la piscina.", "Facilita la neteja del fons per gaudir més de la piscina.", "Makes floor cleaning easier so you can enjoy the pool more.", "Erleichtert die Reinigung des Beckenbodens für mehr Badespaß."],
   ["piscina", "Ducha solar exterior Sol", "", 1, "Una ducha exterior práctica para refrescarse antes y después del baño.", "Una dutxa exterior pràctica per refrescar-se abans i després del bany.", "A practical outdoor shower to freshen up before and after swimming.", "Eine praktische Außendusche zum Erfrischen vor und nach dem Schwimmen."],
   ["piscina", "Clorador salino Salina", "piscina.jpg", 0, "Tratamiento del agua con sal para el mantenimiento cotidiano de la piscina.", "Tractament de l'aigua amb sal per al manteniment quotidià de la piscina.", "Salt-water treatment for routine swimming-pool care.", "Salzwasseraufbereitung für die regelmäßige Poolpflege."],
-  ["outlet", "Grifo de lavabo exposición", "outlet.jpg", 1, "Unidad de exposición revisada, disponible con precio especial.", "Unitat d'exposició revisada, disponible amb preu especial.", "Checked showroom item available at a special price.", "Geprüftes Ausstellungsstück zu einem Sonderpreis."],
-  ["outlet", "Mueble de baño liquidación", "outlet.jpg", 1, "Últimas unidades de exposición para renovar el baño con oportunidad.", "Darreres unitats d'exposició per renovar el bany amb una bona oportunitat.", "Last showroom units for an attractive bathroom refresh.", "Letzte Ausstellungsstücke für eine Badmodernisierung zum Vorteilspreis."],
-  ["outlet", "Mampara corredera oportunidad", "duchas.jpg", 1, "Modelo de exposición con disponibilidad limitada y precio especial.", "Model d'exposició amb disponibilitat limitada i preu especial.", "A showroom model with limited availability at a special price.", "Ausstellungsmodell mit begrenzter Verfügbarkeit zum Sonderpreis."],
-  ["outlet", "Termo eléctrico reacondicionado", "", 0, "Equipo revisado disponible mientras queden existencias.", "Equip revisat disponible mentre n'hi hagi existències.", "Inspected unit available while stocks last.", "Geprüftes Gerät, solange der Vorrat reicht."]
-].map(([type, name, image, active, es, ca, en, de], index) => ({
+  ["griferias", "Grifo de lavabo exposición", "outlet.jpg", 1, "Unidad de exposición revisada, disponible con precio especial.", "Unitat d'exposició revisada, disponible amb preu especial.", "Checked showroom item available at a special price.", "Geprüftes Ausstellungsstück zu einem Sonderpreis.", true],
+  ["sanitarios", "Mueble de baño liquidación", "outlet.jpg", 1, "Últimas unidades de exposición para renovar el baño con oportunidad.", "Darreres unitats d'exposició per renovar el bany amb una bona oportunitat.", "Last showroom units for an attractive bathroom refresh.", "Letzte Ausstellungsstücke für eine Badmodernisierung zum Vorteilspreis.", true],
+  ["sanitarios", "Mampara corredera oportunidad", "duchas.jpg", 1, "Modelo de exposición con disponibilidad limitada y precio especial.", "Model d'exposició amb disponibilitat limitada i preu especial.", "A showroom model with limited availability at a special price.", "Ausstellungsmodell mit begrenzter Verfügbarkeit zum Sonderpreis.", true],
+  ["termos", "Termo eléctrico reacondicionado", "", 0, "Equipo revisado disponible mientras queden existencias.", "Equip revisat disponible mentre n'hi hagi existències.", "Inspected unit available while stocks last.", "Geprüftes Gerät, solange der Vorrat reicht.", true]
+].map(([type, name, image, active, es, ca, en, de, outlet], index) => ({
   id: `demo-${String(index + 1).padStart(2, "0")}`,
   name,
   type,
   active: Boolean(active),
+  outlet: Boolean(outlet),
   image: image ? `/assets/${image}` : "",
   descriptions: { es, ca, en, de }
 }));

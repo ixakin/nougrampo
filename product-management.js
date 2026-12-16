@@ -3,7 +3,7 @@
     griferias: 'Griferías', sanitarios: 'Sanitarios y mamparas',
     'aire-acondicionado': 'Aire acondicionado', aerotermia: 'Aerotermia',
     descalcificadores: 'Descalcificadores', termos: 'Termos eléctricos y calentadores de gas',
-    piscina: 'Productos para piscina', outlet: 'Outlet'
+    piscina: 'Productos para piscina'
   };
   const imageLimit = 1024 * 1024;
   const compressedImageLimit = 950 * 1024;

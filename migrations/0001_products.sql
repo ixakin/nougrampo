@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS products (
   id TEXT PRIMARY KEY NOT NULL,
   name TEXT NOT NULL,
-  type TEXT NOT NULL CHECK (type IN ('griferias','sanitarios','aire-acondicionado','aerotermia','descalcificadores','termos','piscina','outlet')),
+  type TEXT NOT NULL CHECK (type IN ('griferias','sanitarios','aire-acondicionado','aerotermia','descalcificadores','termos','piscina')),
   active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
   image TEXT NOT NULL DEFAULT '',
   description_es TEXT NOT NULL,
