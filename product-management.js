@@ -260,6 +260,7 @@
       brand: document.querySelector('#product-brand'),
       price: document.querySelector('#product-price'), offerPrice: document.querySelector('#product-offer-price'),
       active: document.querySelector('#product-active'), es: document.querySelector('#description-es'),
+      outlet: document.querySelector('#product-outlet'),
       ca: document.querySelector('#description-ca'), en: document.querySelector('#description-en'),
       de: document.querySelector('#description-de')
     };
@@ -306,6 +307,7 @@
         fields.price.value = existing.priceCents ? (existing.priceCents / 100).toFixed(2) : '';
         fields.offerPrice.value = existing.offerPriceCents ? (existing.offerPriceCents / 100).toFixed(2) : '';
         fields.active.checked = Boolean(existing.active);
+        fields.outlet.checked = Boolean(existing.outlet);
         fields.es.value = existing.descriptions?.es || '';
         fields.ca.value = existing.descriptions?.ca || '';
         fields.en.value = existing.descriptions?.en || '';
@@ -353,7 +355,7 @@
       saveButton.disabled = true;
       setStatus('Guardando…');
       const product = {
-        name: fields.name.value.trim(), type: fields.type.value, brandId: fields.brand.value || null, active: fields.active.checked,
+        name: fields.name.value.trim(), type: fields.type.value, brandId: fields.brand.value || null, active: fields.active.checked, outlet: fields.outlet.checked,
         priceCents: Math.round(Number(fields.price.value) * 100),
         offerPriceCents: fields.offerPrice.value ? Math.round(Number(fields.offerPrice.value) * 100) : null,
         image: fields.image.files?.[0] ? currentImage : (imageWasRemoved ? '' : currentImage),

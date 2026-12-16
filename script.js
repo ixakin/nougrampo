@@ -23,6 +23,18 @@ nav?.querySelectorAll('a').forEach(link => {
   link.parentNode.insertBefore(brandsLink, link.nextSibling);
 });
 
+const outletLabel = { es: 'OUTLET', ca: 'OUTLET', en: 'OUTLET', de: 'OUTLET' }[locale] || 'OUTLET';
+const outletUrlFor = href => href.replace(/productos\.html(?:#.*)?$/, 'outlet.html');
+const productNavLink = [...(nav?.querySelectorAll('a') || [])].find(link => /productos\.html$/.test(link.getAttribute('href') || ''));
+if (productNavLink && ![...(nav?.querySelectorAll('a') || [])].some(link => /outlet\.html$/.test(link.getAttribute('href') || ''))) {
+  const outletLink = productNavLink.cloneNode(true);
+  outletLink.textContent = outletLabel;
+  outletLink.href = outletUrlFor(productNavLink.href);
+  outletLink.classList.remove('active');
+  outletLink.removeAttribute('aria-current');
+  productNavLink.parentNode.insertBefore(outletLink, productNavLink.nextSibling);
+}
+
 document.querySelectorAll('.site-footer a').forEach(link => {
   if (!legacyNavigationLabels.includes(link.textContent.trim())) return;
   const brandsLink = link.cloneNode(true);
@@ -31,6 +43,15 @@ document.querySelectorAll('.site-footer a').forEach(link => {
   brandsLink.textContent = navigationLabels[1];
   brandsLink.href = link.href.replace(/productos\.html$/, 'marcas.html');
   link.parentNode.insertBefore(brandsLink, link.nextSibling);
+});
+
+document.querySelectorAll('.site-footer').forEach(footer => {
+  const productLink = [...footer.querySelectorAll('a')].find(link => /productos\.html$/.test(link.getAttribute('href') || ''));
+  if (!productLink || [...footer.querySelectorAll('a')].some(link => /outlet\.html$/.test(link.getAttribute('href') || ''))) return;
+  const outletLink = productLink.cloneNode(true);
+  outletLink.textContent = outletLabel[0] + outletLabel.slice(1).toLowerCase();
+  outletLink.href = outletUrlFor(productLink.href);
+  productLink.parentNode.insertBefore(outletLink, productLink.nextSibling);
 });
 
 toggle.addEventListener('click', () => {

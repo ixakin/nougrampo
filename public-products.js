@@ -1,6 +1,7 @@
 (() => {
   const list = document.querySelector('#public-products-list');
   if (!list) return;
+  const outletOnly = document.body.dataset.productFilter === 'outlet';
 
   const locale = (document.documentElement.lang || 'es').slice(0, 2);
   const copy = {
@@ -199,7 +200,7 @@
     })
   ])
     .then(([items, brandItems]) => {
-      products = Array.isArray(items) ? items.filter(product => product && product.id && product.active) : [];
+      products = Array.isArray(items) ? items.filter(product => product && product.id && product.active && (!outletOnly || product.outlet)) : [];
       brands = Array.isArray(brandItems)
         ? brandItems.filter(brand => brand && brand.id && brand.active).sort((a, b) => a.name.localeCompare(b.name, locale))
         : [];

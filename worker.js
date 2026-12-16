@@ -92,6 +92,7 @@ function rowToProduct(row) {
     type: row.type,
     brandId: row.brand_id || null,
     active: Boolean(row.active),
+    outlet: Boolean(row.outlet),
     image: row.image || "",
     priceCents: row.price_cents || 0,
     offerPriceCents: row.offer_price_cents,
@@ -128,8 +129,8 @@ async function seedIfEmpty(env) {
   if (count !== 0) return;
   const now = new Date().toISOString();
   await env.DB.batch(initialProducts.map(product => env.DB.prepare(
-    "INSERT OR IGNORE INTO products (id, name, type, active, image, description_es, description_ca, description_en, description_de, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(product.id, product.name, product.type, product.active ? 1 : 0, product.image, product.descriptions.es, product.descriptions.ca, product.descriptions.en, product.descriptions.de, now, now)));
+    "INSERT OR IGNORE INTO products (id, name, type, active, outlet, image, description_es, description_ca, description_en, description_de, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(product.id, product.name, product.type, product.active ? 1 : 0, product.outlet ? 1 : 0, product.image, product.descriptions.es, product.descriptions.ca, product.descriptions.en, product.descriptions.de, now, now)));
 }
 
 async function seedBrandsIfEmpty(env) {
@@ -233,13 +234,13 @@ async function api(request, env, url) {
     const descriptions = input.descriptions;
     if (request.method === "POST") {
       const productId = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO products (id, name, type, active, image, brand_id, price_cents, offer_price_cents, description_es, description_ca, description_en, description_de, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(productId, input.name.trim(), input.type, input.active ? 1 : 0, input.image, brandId, input.priceCents, input.offerPriceCents || null, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, now).run();
+      await env.DB.prepare("INSERT INTO products (id, name, type, active, outlet, image, brand_id, price_cents, offer_price_cents, description_es, description_ca, description_en, description_de, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(productId, input.name.trim(), input.type, input.active ? 1 : 0, input.outlet ? 1 : 0, input.image, brandId, input.priceCents, input.offerPriceCents || null, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, now).run();
       return json({ id: productId }, 201);
     }
     if (!id) return json({ error: "Falta el identificador del producto." }, 400);
-    const result = await env.DB.prepare("UPDATE products SET name = ?, type = ?, active = ?, image = ?, brand_id = ?, price_cents = ?, offer_price_cents = ?, description_es = ?, description_ca = ?, description_en = ?, description_de = ?, updated_at = ? WHERE id = ?")
-      .bind(input.name.trim(), input.type, input.active ? 1 : 0, input.image, brandId, input.priceCents, input.offerPriceCents || null, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, id).run();
+    const result = await env.DB.prepare("UPDATE products SET name = ?, type = ?, active = ?, outlet = ?, image = ?, brand_id = ?, price_cents = ?, offer_price_cents = ?, description_es = ?, description_ca = ?, description_en = ?, description_de = ?, updated_at = ? WHERE id = ?")
+      .bind(input.name.trim(), input.type, input.active ? 1 : 0, input.outlet ? 1 : 0, input.image, brandId, input.priceCents, input.offerPriceCents || null, descriptions.es.trim(), descriptions.ca.trim(), descriptions.en.trim(), descriptions.de.trim(), now, id).run();
     if (!result.meta.changes) return json({ error: "No se encontró ese producto." }, 404);
     return json({ ok: true });
   }

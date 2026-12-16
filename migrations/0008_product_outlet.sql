@@ -1,0 +1,1 @@
+ALTER TABLE products ADD COLUMN outlet INTEGER NOT NULL DEFAULT 0 CHECK (outlet IN (0, 1));
