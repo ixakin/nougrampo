@@ -96,6 +96,9 @@
   });
   filter.append(types);
 
+  const requestedType = new URLSearchParams(location.search).get('tipo');
+  if (categoryKeys.includes(requestedType)) filter.value = requestedType;
+
   let products = [];
   let brands = [];
 
